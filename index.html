@@ -128,9 +128,9 @@ nav button.on{background:#e3eefa;color:var(--navy)}
   <div class="card" id="todayBanner" hidden style="cursor:pointer;border-left:5px solid var(--orange)"></div>
   <div class="card big">
     <div class="grid">
-      <div><label>নাম (বর বা কনের)</label><input id="qName" placeholder="যেমন: হৃদয় মিয়া — বানান ভুল হলেও চলবে" autocomplete="off"></div>
-      <div><label>পিতার নাম</label><input id="qFather" placeholder="যেমন: শামছু উদ্দিন" autocomplete="off"></div>
-      <div><label>গ্রাম / ঠিকানা</label><input id="qVill" placeholder="যেমন: মেঘশিমুল" autocomplete="off"></div>
+      <div><label>নাম</label><input id="qName" placeholder="বর বা কনের নাম" autocomplete="off"></div>
+      <div><label>পিতার নাম</label><input id="qFather" placeholder="পিতা" autocomplete="off"></div>
+      <div><label>গ্রাম / ঠিকানা</label><input id="qVill" placeholder="ঠিকানা" autocomplete="off"></div>
     </div>
     <div class="grid" id="fltGrid" style="margin-top:12px">
       <div><label>কোন পক্ষ খুঁজবেন</label><select id="qSide"><option value="both">বর ও কনে দুজনেই</option><option value="g">শুধু বর</option><option value="b">শুধু কনে</option></select></div>
@@ -325,7 +325,7 @@ function buildFields(r){
     ['DATE','তারিখ (দিন/মাস/সাল)',dt,{ph:'যেমন ১৫/০৮/২০২১'}]]});
   S.push({t:'বর (ছেলে)',open:true,f:[
     ['G_PRE','নামের আগে','মোঃ',{sel:['মোঃ','মোহাম্মদ','']}],['G_NAME','বরের নাম',r[0]||''],['G_FATHER','পিতার নাম (পিতা মোঃ এর পর)',r[1]||''],['G_MOTHER','মাতার নাম (মাতা মোছাঃ এর পর)','',{ph:'ফাঁকা থাকলে ডটলাইন হবে'}],
-    ...addrGroup('G','',{v:r[2]||''}),['G_DOB','জন্ম/বয়স (দিন/মাস/সাল)','',{ph:'যেমন ০৮/০২/২০০০'}]]});
+    ...addrGroup('G','',{v:r[2]||''}),['G_DOB','জন্ম/বয়স (দিন/মাস/সাল)','',{ph:'দিন/মাস/সাল'}]]});
   S.push({t:'কনে (মেয়ে)',open:true,f:[
     ['B_PRE','নামের আগে','মোছাঃ',{sel:['মোছাঃ','মোসাঃ','মোছাম্মৎ','']}],['B_NAME','কনের নাম',r[3]||''],['B_FATHER','পিতার নাম (পিতা মোঃ এর পর)',r[4]||''],['B_MOTHER','মাতার নাম (মাতা মোছাঃ এর পর)','',{ph:'ফাঁকা থাকলে ডটলাইন হবে'}],
     ...addrGroup('B','',{v:r[5]||''}),['B_STATUS','কনার অবস্থা','প্রথম বিবাহ',{sel:['প্রথম বিবাহ','কুমারী','বিধবা','তালাকপ্রাপ্ত','দ্বিতীয় বিবাহ']}],['B_DOB','জন্ম/বয়স (দিন/মাস/সাল)','',{ph:'যেমন ০১/০২/২০০২'}]]});
