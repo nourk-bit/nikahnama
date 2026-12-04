@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="theme-color" content="#1F4E78"><meta name="apple-mobile-web-app-capable" content="yes"><title>নিকাহনামা সহায়ক — খোঁজা ও ফর্ম তৈরি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="theme-color" content="#1F4E78"><meta name="apple-mobile-web-app-capable" content="yes"><title>নিকাহনামা সহায়ক — খোঁজা ও ফর্ম তৈরি</title>
 <style>
 :root{--navy:#1F4E78;--blue:#2E75B6;--orange:#C55A11;--bg:#F3F6FA;--card:#fff;--line:#D5DCE5;--ink:#1d2733;--mut:#5d6b7b;--ok:#1e8e4e}
 @media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--line:#2c3947;--ink:#e6edf3;--mut:#9fb0c1}input,select{background:#0f1720!important;color:var(--ink)!important;border-color:#3a4a5b!important}.side.hit{background:#17283a;border-color:#2c4a68}.btn2{background:#24323f;color:#cfe3f7}}
@@ -19,7 +19,7 @@ nav button.on{background:var(--blue);color:#fff}
 .lrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 .chk{width:30px;height:30px;padding:0;border-radius:50%;background:#e6edf5;color:var(--ok);font-size:18px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'SutonnyOMJ','Nirmala UI','Vrinda','Noto Sans Bengali',sans-serif;font-size:17px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Nirmala UI','Vrinda','Noto Sans Bengali',sans-serif;font-size:17px;line-height:1.6}
 header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{margin:0;font-size:24px;font-weight:700}
 header .sub{opacity:.85;font-size:15px}
@@ -112,6 +112,8 @@ nav button.on{background:#e3eefa;color:var(--navy)}
   .rowbtn{flex-wrap:wrap}
 }
 @media (max-width:760px){#fltGrid{grid-template-columns:1fr 1fr;gap:10px}#fltGrid>div:last-child{grid-column:1/-1}#fltGrid>div:last-child button{width:100%}#searchView .hint{display:none}.grid{gap:10px}input,select{min-height:44px}}
+@media (max-width:760px){body{font-size:17.5px}label{font-size:15.5px;margin-bottom:5px}input,select,textarea{font-size:17px;min-height:50px;padding:10px 14px}button{font-size:16.5px;min-height:48px}.small{font-size:15px}.hint{font-size:15px}nav button{font-size:12.5px}details>summary{font-size:18px;padding:16px 18px}.badge{font-size:16px}b,strong{font-weight:600}}
+body{font-weight:400}h1,b,.badge,summary,label{font-weight:600}
 </style>
 </head>
 <body>
@@ -128,9 +130,9 @@ nav button.on{background:#e3eefa;color:var(--navy)}
   <div class="card" id="todayBanner" hidden style="cursor:pointer;border-left:5px solid var(--orange)"></div>
   <div class="card big">
     <div class="grid">
-      <div><label>নাম</label><input id="qName" placeholder="বর বা কনের নাম" autocomplete="off"></div>
-      <div><label>পিতার নাম</label><input id="qFather" placeholder="পিতা" autocomplete="off"></div>
-      <div><label>গ্রাম / ঠিকানা</label><input id="qVill" placeholder="ঠিকানা" autocomplete="off"></div>
+      <div><label>নাম (বর বা কনের)</label><input id="qName" placeholder="যেমন: হৃদয় মিয়া — বানান ভুল হলেও চলবে" autocomplete="off"></div>
+      <div><label>পিতার নাম</label><input id="qFather" placeholder="যেমন: শামছু উদ্দিন" autocomplete="off"></div>
+      <div><label>গ্রাম / ঠিকানা</label><input id="qVill" placeholder="যেমন: মেঘশিমুল" autocomplete="off"></div>
     </div>
     <div class="grid" id="fltGrid" style="margin-top:12px">
       <div><label>কোন পক্ষ খুঁজবেন</label><select id="qSide"><option value="both">বর ও কনে দুজনেই</option><option value="g">শুধু বর</option><option value="b">শুধু কনে</option></select></div>
@@ -270,6 +272,7 @@ function search(q,side,year,reg){
   return out}
 // ---------- search UI ----------
 let RES=[],SHOWN=0;
+const isNew=r=>!!r[14]&&!String(r[14]).startsWith('k');
 function fillMeta(){$('cnt').textContent=toBn(D.length)+'টি এন্ট্রি';
   const ys=[...new Set(D.map(r=>r[11]))].sort();const s=$('qYear');const cur=s.value;while(s.options.length>1)s.remove(1);
   ys.forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=toBn(y);s.appendChild(o)});s.value=cur;if(window.renderStats)renderStats()}
@@ -290,12 +293,12 @@ function showMore(){
     div.innerHTML=`<div>
       <div style="margin-bottom:4px"><span class="badge">বই ${r[7]!=null?toBn(r[7]):'?'}</span><span class="badge">পৃষ্ঠা ${r[8]!=null?toBn(r[8]):'?'}</span>
       <span class="mut">${r[6]?fmtDate(r[6])+(r[12]?' (অনুমান)':''):'তারিখ নেই (সাল '+toBn(r[11])+')'}</span>
-      ${r[13]==='তালাক'?'<span class="tag" style="background:#fde8e8;color:#b42318">তালাক</span>':''}${r[14]?'<span class="tag">নতুন যোগ</span>':''}${r[9]?`<span class="tag">রেজিস্টার ${toBn(r[9])}</span>`:''}
+      ${r[13]==='তালাক'?'<span class="tag" style="background:#fde8e8;color:#b42318">তালাক</span>':''}${isNew(r)?'<span class="tag">নতুন যোগ</span>':''}${r[9]?`<span class="tag">রেজিস্টার ${toBn(r[9])}</span>`:''}
       <span class="pct ${pct<75?'low':''}">${toBn(pct)}% মিল</span></div>
       ${line(r,'g',m.sd==='g')}${line(r,'b',m.sd==='b')}
       ${r[10]?`<div class="small mut">দেনমোহর: ${fmtAmt(r[10])} টাকা</div>`:''}</div>
-      <div>${r[13]==='তালাক'?'':'<button class="btn">ফর্ম তৈরি করুন</button>'}${r[14]&&DB?'<button class="btn2 del" style="margin-top:6px">মুছুন</button>':''}<button class="btn2 cp" style="margin-top:6px">নকল কপি</button></div>`;
-    const ob=div.querySelector('button.btn');if(ob)ob.onclick=()=>openForm(m.i);const cb=div.querySelector('.cp');if(cb)cb.onclick=()=>makeCopy(r);const db_=div.querySelector('.del');if(db_)db_.onclick=async()=>{if(confirm('এই এন্ট্রি মুছে ফেলবেন?')){try{await DB.doc('entries/'+r[14]).delete()}catch(e){alert('মোছা যায়নি')}}};
+      <div>${r[13]==='তালাক'?'':'<button class="btn">ফর্ম তৈরি করুন</button>'}${isNew(r)&&DB?'<button class="btn2 del" style="margin-top:6px">মুছুন</button>':''}</div>`;
+    const ob=div.querySelector('button.btn');if(ob)ob.onclick=()=>openForm(m.i);const cb=div.querySelector('.cp');if(cb)cb.onclick=()=>makeCopy(r);const db_=div.querySelector('.del');if(db_)db_.onclick=async()=>{if(confirm('এই এন্ট্রি মুছে ফেলবেন?')){try{if(window.SHEET)await window.SHEET.del(r[14]);else await DB.doc('entries/'+r[14]).delete()}catch(e){alert('মোছা যায়নি')}}};
     el.appendChild(div)}
   $('more').hidden=SHOWN>=RES.length}
 ['qName','qFather','qVill'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(runSearch,160)}));
@@ -325,7 +328,7 @@ function buildFields(r){
     ['DATE','তারিখ (দিন/মাস/সাল)',dt,{ph:'যেমন ১৫/০৮/২০২১'}]]});
   S.push({t:'বর (ছেলে)',open:true,f:[
     ['G_PRE','নামের আগে','মোঃ',{sel:['মোঃ','মোহাম্মদ','']}],['G_NAME','বরের নাম',r[0]||''],['G_FATHER','পিতার নাম (পিতা মোঃ এর পর)',r[1]||''],['G_MOTHER','মাতার নাম (মাতা মোছাঃ এর পর)','',{ph:'ফাঁকা থাকলে ডটলাইন হবে'}],
-    ...addrGroup('G','',{v:r[2]||''}),['G_DOB','জন্ম/বয়স (দিন/মাস/সাল)','',{ph:'দিন/মাস/সাল'}]]});
+    ...addrGroup('G','',{v:r[2]||''}),['G_DOB','জন্ম/বয়স (দিন/মাস/সাল)','',{ph:'যেমন ০৮/০২/২০০০'}]]});
   S.push({t:'কনে (মেয়ে)',open:true,f:[
     ['B_PRE','নামের আগে','মোছাঃ',{sel:['মোছাঃ','মোসাঃ','মোছাম্মৎ','']}],['B_NAME','কনের নাম',r[3]||''],['B_FATHER','পিতার নাম (পিতা মোঃ এর পর)',r[4]||''],['B_MOTHER','মাতার নাম (মাতা মোছাঃ এর পর)','',{ph:'ফাঁকা থাকলে ডটলাইন হবে'}],
     ...addrGroup('B','',{v:r[5]||''}),['B_STATUS','কনার অবস্থা','প্রথম বিবাহ',{sel:['প্রথম বিবাহ','কুমারী','বিধবা','তালাকপ্রাপ্ত','দ্বিতীয় বিবাহ']}],['B_DOB','জন্ম/বয়স (দিন/মাস/সাল)','',{ph:'যেমন ০১/০২/২০০২'}]]});
@@ -455,7 +458,7 @@ $('aSave').onclick=async()=>{
   const dt=T0($('aDate').value)?iso($('aDate').value):null;if(T0($('aDate').value)&&!dt){$('aMsg').textContent='তারিখ এভাবে লিখুন: ১৫/০৮/২০২১';return}
   const n=x=>{const v=parseInt(toEn(T0(x)).replace(/,/g,''));return isNaN(v)?null:v};
   const o={reg:$('aReg').value,g,gf:T0($('aGF').value),gv:T0($('aGV').value),b,bf:T0($('aBF').value),bv:T0($('aBV').value),date:dt,book:n($('aBook').value),page:n($('aPage').value),amt:n($('aAmt').value),created:Date.now()};
-  try{await DB.collection('entries').add(o);$('aMsg').textContent='সংরক্ষিত হয়েছে ✓ — এখন খুঁজলেই পাবেন।';['aG','aGF','aGV','aB','aBF','aBV','aAmt','aPage'].forEach(i=>$(i).value='')}catch(e){$('aMsg').textContent='সংরক্ষণ হয়নি: '+(e&&e.message||'')}};
+  try{if(window.SHEET)await window.SHEET.add(o);else await DB.collection('entries').add(o);$('aMsg').textContent='সংরক্ষিত হয়েছে ✓ — এখন খুঁজলেই পাবেন।';['aG','aGF','aGV','aB','aBF','aBV','aAmt','aPage'].forEach(i=>$(i).value='')}catch(e){$('aMsg').textContent='সংরক্ষণ হয়নি: '+(e&&e.message||'')}};
 function renderDrafts(docs){
   const box=$('drafts');if(!docs.length){box.hidden=true;return}
   box.hidden=false;box.innerHTML='<div class="card"><b style="color:var(--navy)">আমার খসড়া</b><div class="hint">ফোনে যেটা সংরক্ষণ করেছেন, এখানে দেখা যাবে — যেকোনো ডিভাইস থেকে খুলে ডাউনলোড করুন।</div></div>';
@@ -494,13 +497,13 @@ function xlRows(list,tq){
   const rows=[head];
   list.slice().sort((a,b)=>(a[11]-b[11])||String(a[6]||'').localeCompare(String(b[6]||''))).forEach((r,i)=>{
     const d=r[6]?new Date(+r[6].slice(0,4),+r[6].slice(5,7)-1,+r[6].slice(8,10)):null;
-    rows.push([i+1,r[11],d,r[0],r[1],r[2],r[3],r[4],r[5],r[7],r[8],r[9],r[10],r[14]?'হ্যাঁ':''])});
+    rows.push([i+1,r[11],d,r[0],r[1],r[2],r[3],r[4],r[5],r[7],r[8],r[9],r[10],isNew(r)?'হ্যাঁ':''])});
   return rows}
 const XW=[8,7,12,22,22,16,22,22,16,8,8,12,14,10];
 async function exportXl(onlyNew){
   const sheets=[];
   for(const reg of ['কাবিন','তালাক']){
-    const l=D.filter(r=>(r[13]||'কাবিন')===reg&&(!onlyNew||r[14]));
+    const l=D.filter(r=>(r[13]||'কাবিন')===reg&&(!onlyNew||isNew(r)));
     if(l.length)sheets.push({name:onlyNew?('নতুন '+reg):reg,rows:xlRows(l,reg==='তালাক'),widths:XW})}
   if(!onlyNew){
     if(LEDGER.length)sheets.push({name:'হিসাব',rows:[['তারিখ','ধরন','বিভাগ','টাকা','বিবরণ'],...LEDGER.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>[x.date?new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,+x.date.slice(8,10)):null,x.type,x.cat,x.amt,x.note||''])],widths:[12,8,16,12,34]});
@@ -612,11 +615,11 @@ $('bkJson').onclick=()=>{
   const o={app:'nikahnama',version:1,exported:new Date().toISOString(),records:D,ledger:LEDGER,diary:DIARY};
   const blob=new Blob([JSON.stringify(o)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='নিকাহনামা_ব্যাকআপ_'+todayISO()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
-const draftsPath=()=>'users/'+UID+'/drafts';
+const draftsPath=()=>'drafts';
 function startOnline(){
   $('vills0').innerHTML=VILLS.map(v=>`<option value="${esc(v)}">`).join('');
   $('addBox').hidden=false;
-  DB.collection('entries').onSnapshot(snap=>{D.length=BASE;snap.docs.forEach(d=>{const x=d.data();D.push([x.g||null,x.gf||null,x.gv||null,x.b||null,x.bf||null,x.bv||null,x.date||null,x.book!=null?x.book:null,x.page!=null?x.page:null,null,x.amt||null,x.date?+x.date.slice(0,4):new Date().getFullYear(),0,x.reg||'কাবিন',d.id])});buildIdx();fillMeta();runSearch()},()=>{});
+  if(!window.SHEET)DB.collection('entries').onSnapshot(snap=>{D.length=BASE;snap.docs.forEach(d=>{const x=d.data();D.push([x.g||null,x.gf||null,x.gv||null,x.b||null,x.bf||null,x.bv||null,x.date||null,x.book!=null?x.book:null,x.page!=null?x.page:null,null,x.amt||null,x.date?+x.date.slice(0,4):new Date().getFullYear(),0,x.reg||'কাবিন',d.id])});buildIdx();fillMeta();runSearch()},()=>{});
   DB.collection(draftsPath()).onSnapshot(s=>renderDrafts(s.docs),()=>{});
   DB.collection('ledger').onSnapshot(s=>{LEDGER=s.docs.map(d=>({id:d.id,...d.data()}));renderLedger()},()=>{});
   DB.collection('diary').onSnapshot(s=>{DIARY=s.docs.map(d=>({id:d.id,...d.data()}));renderDiary();banner()},()=>{});
@@ -628,7 +631,8 @@ window.APP={setBase(rows){$('xlBox').hidden=false;D.length=0;rows.forEach(r=>D.p
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {initializeFirestore,persistentLocalCache,collection,doc,getDocs,addDoc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {firebaseConfig,ALLOWED} from "./firebase-config.js";
+import * as CFG from "./firebase-config.js";
+const firebaseConfig=CFG.firebaseConfig,ALLOWED=CFG.ALLOWED,SHEET_API=CFG.SHEET_API||"";
 const $=id=>document.getElementById(id);
 const msg=(t,sign,out)=>{$('gMsg').textContent=t;$('gIn').hidden=!sign;$('gOut').hidden=!out};
 if(!firebaseConfig||!firebaseConfig.apiKey||String(firebaseConfig.apiKey).startsWith('PASTE')){msg('firebase-config.js ফাইলে Firebase-এর তথ্য এখনও বসানো হয়নি। সেটআপ গাইডের ধাপ ৫ দেখুন।')}
@@ -637,7 +641,29 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app);
 const fs=initializeFirestore(app,{localCache:persistentLocalCache()});
 const shim={collection(p){const c=collection(fs,p);return{onSnapshot:(n,e)=>onSnapshot(c,s=>n({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e),add:o=>addDoc(c,o),doc:id=>({set:o=>setDoc(doc(fs,p,id),o),delete:()=>deleteDoc(doc(fs,p,id))})}},doc(p){return{delete:()=>deleteDoc(doc(fs,p))}}};
 let started=false;
+const loadSheetForce=()=>{sheetBusy=false;return loadSheet(true)};
+const SHEETMODE=!!SHEET_API;
+let lastVer=null,sheetBusy=false;
+async function api(action,extra){
+  const tok=await auth.currentUser.getIdToken();
+  const r=await fetch(SHEET_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:tok,...(extra||{})})});
+  const j=await r.json();if(j.error)throw new Error(j.error);return j}
+async function loadSheet(force){
+  if(sheetBusy)return;sheetBusy=true;
+  try{
+    if(!force&&lastVer!==null){const v=(await api('ver')).ver;if(v===lastVer)return}
+    const j=await api('list');lastVer=j.ver;
+    window.APP.setBase(j.rows);
+    try{localStorage.setItem('nk_rows',JSON.stringify(j.rows))}catch(e){}
+  }finally{sheetBusy=false}}
 async function loadData(user){
+  if(SHEETMODE){
+    window.SHEET={add:async o=>{await api('add',{entry:o});await loadSheetForce()},del:async id=>{await api('del',{id});await loadSheetForce()}};
+    try{const c=localStorage.getItem('nk_rows');if(c&&lastVer===null){window.APP.setBase(JSON.parse(c));$('gate').hidden=true}}catch(e){}
+    msg('শিট থেকে ডেটা লোড হচ্ছে…');
+    await loadSheet(true);
+    if(!started){started=true;window.APP.start(shim,user.uid)}
+    $('impBox').hidden=true;$('gate').hidden=true;return}
   msg('ডেটা লোড হচ্ছে…');
   const snap=await getDocs(collection(fs,'data'));const docs=snap.docs.sort((a,b)=>a.id.localeCompare(b.id));const rows=[];
   docs.forEach(d=>{const x=d.data();let a=[];try{a=JSON.parse(x.j)}catch(e){}a.forEach(r=>{r[13]=x.reg||'কাবিন';rows.push(r)})});
@@ -645,6 +671,8 @@ async function loadData(user){
   if(!started){started=true;window.APP.start(shim,user.uid)}
   $('impBox').hidden=false;if(!rows.length)$('impBox').open=true;
   $('gate').hidden=true}
+setInterval(()=>{if(SHEETMODE&&document.visibilityState==='visible'&&auth.currentUser&&started)loadSheet().catch(()=>{})},20000);
+document.addEventListener('visibilitychange',()=>{if(SHEETMODE&&document.visibilityState==='visible'&&auth.currentUser&&started)loadSheet().catch(()=>{})});
 onAuthStateChanged(auth,async user=>{
   if(!user){msg('চালিয়ে যেতে সাইন-ইন করুন।',true,false);$('gate').hidden=false;return}
   const em=(user.email||'').toLowerCase();

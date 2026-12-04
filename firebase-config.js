@@ -10,3 +10,7 @@ export const firebaseConfig = {
 };
 // যে Gmail ঠিকানাগুলো অ্যাপে ঢুকতে পারবে (ছোট হাতের অক্ষরে)
 export const ALLOWED = ["kdptalha509@gmail.com", "nourmkhan@gmail.com", "nourk5596@gmail.com"];
+
+// Google Sheet-এর সাথে সংযোগ: Apps Script "Web app" এর ঠিকানা এখানে বসান (গাইডের ধাপ ৪)।
+// ফাঁকা রাখলে অ্যাপ আগের মতো Firebase থেকেই ডেটা নেবে।
+export const SHEET_API = "https://script.google.com/macros/s/AKfycbwAUPDieykwDJLQdwG5jTXd-eZkLJxZNYzXDgNEB0xfkK8DTphOEGIcPtD9xELo4gvw/exec";
